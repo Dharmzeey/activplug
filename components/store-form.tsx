@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 
 import { closeStore, saveStore, type StoreFormState } from "@/lib/actions/store";
 import { SubmitButton } from "@/components/submit-button";
@@ -9,6 +9,75 @@ import type { MyStore } from "@/lib/types";
 
 const input =
   "h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm focus:border-accent focus:outline-none";
+
+function ImageField({
+  name,
+  label,
+  current,
+  shape,
+}: {
+  name: string;
+  label: string;
+  current: string | null;
+  shape: "square" | "wide";
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const shown = preview ?? current;
+
+  return (
+    <div className="space-y-1.5 text-sm">
+      <span className="text-muted">{label}</span>
+      <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          aria-label={`Choose ${label.toLowerCase()} image`}
+          className={`relative shrink-0 overflow-hidden rounded-lg border border-dashed border-line bg-line/30 transition-colors hover:border-accent ${
+            shape === "square" ? "h-16 w-16" : "h-16 w-28"
+          }`}
+        >
+          {shown ? (
+            // eslint-disable-next-line @next/next/no-img-element -- blob: previews aren't supported by next/image
+            <img src={shown} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <span className="flex h-full items-center justify-center px-1 text-center text-[11px] leading-tight text-muted">
+              No {label.toLowerCase()} yet
+            </span>
+          )}
+        </button>
+        <div className="min-w-0">
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className="rounded-full border border-line px-4 py-1.5 text-xs font-medium transition-colors hover:border-foreground"
+          >
+            {shown ? "Replace" : "Upload"}
+          </button>
+          <p className="mt-1.5 truncate text-xs text-muted">
+            {preview
+              ? "New image selected — save to apply."
+              : shape === "square"
+                ? "Square works best."
+                : "Wide image, roughly 3:1."}
+          </p>
+        </div>
+        <input
+          ref={inputRef}
+          type="file"
+          name={name}
+          accept="image/*"
+          className="sr-only"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (preview) URL.revokeObjectURL(preview);
+            setPreview(file ? URL.createObjectURL(file) : null);
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function StoreForm({ store }: { store: MyStore | null }) {
   const [state, formAction] = useActionState<StoreFormState, FormData>(saveStore, {
@@ -84,15 +153,9 @@ export function StoreForm({ store }: { store: MyStore | null }) {
         />
       </label>
 
-      <div className="grid grid-cols-2 gap-3 text-sm">
-        <label className="space-y-1.5">
-          <span className="text-muted">Logo</span>
-          <input type="file" name="logo" accept="image/*" className="block w-full text-xs text-muted" />
-        </label>
-        <label className="space-y-1.5">
-          <span className="text-muted">Banner</span>
-          <input type="file" name="banner" accept="image/*" className="block w-full text-xs text-muted" />
-        </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <ImageField name="logo" label="Logo" current={store?.logo ?? null} shape="square" />
+        <ImageField name="banner" label="Banner" current={store?.banner ?? null} shape="wide" />
       </div>
 
       {state.error && (
