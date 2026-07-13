@@ -28,7 +28,7 @@ function ImageField({
   return (
     <div className="space-y-1.5 text-sm">
       <span className="text-muted">{label}</span>
-      <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-3">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
@@ -153,7 +153,8 @@ export function StoreForm({ store }: { store: MyStore | null }) {
         />
       </label>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      {/* @container: pair up only when this column is actually wide enough */}
+      <div className="grid gap-3 @container @lg:grid-cols-2">
         <ImageField name="logo" label="Logo" current={store?.logo ?? null} shape="square" />
         <ImageField name="banner" label="Banner" current={store?.banner ?? null} shape="wide" />
       </div>
