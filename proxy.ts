@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000/api/v1";
 const ACCESS_COOKIE = "cs_access";
 const REFRESH_COOKIE = "cs_refresh";
-const PROTECTED = ["/sell", "/account", "/favorites", "/verify"];
+const PROTECTED = ["/sell", "/account", "/favorites", "/onboarding"];
 
 function secondsUntilExpiry(token: string): number | null {
   try {

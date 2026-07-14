@@ -10,7 +10,7 @@ export interface AuthFormState {
 }
 
 /** Only allow same-site relative paths, so ?next= can't become an open redirect. */
-function safeNext(value: FormDataEntryValue | null): string {
+function safeNext(value: FormDataEntryValue | null | undefined): string {
   const path = typeof value === "string" ? value : "";
   return path.startsWith("/") && !path.startsWith("//") ? path : "/";
 }
@@ -27,6 +27,30 @@ function firstError(data: unknown): string {
   return "Something went wrong. Please try again.";
 }
 
+/**
+ * Exchange a Google ID token for our session cookies. New users (or anyone
+ * without a contact number) are routed through onboarding first.
+ */
+export async function googleLogin(
+  credential: string,
+  next?: string
+): Promise<{ error: string } | void> {
+  const res = await apiFetch("/auth/google/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ credential }),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) return { error: firstError(data) };
+  await setAuthCookies(data.access, data.refresh);
+  const destination = safeNext(next);
+  if (!data.user.phone) {
+    redirect(`/onboarding?next=${encodeURIComponent(destination)}`);
+  }
+  redirect(destination);
+}
+
+/** Password login for pre-existing accounts (demo/admin); no public signup. */
 export async function login(
   _prev: AuthFormState,
   formData: FormData
@@ -67,45 +91,38 @@ export async function register(
       last_name: formData.get("last_name"),
       phone: formData.get("phone"),
       school: school || null,
+      // Honeypot: humans never fill this; forwarded for the bot check.
+      website: formData.get("website") || "",
     }),
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) return { error: firstError(data) };
-  await setAuthCookies(data.access, data.refresh);
-  // A code was just sent to their WhatsApp — verify before continuing on.
-  redirect(`/verify?next=${encodeURIComponent(safeNext(formData.get("next")))}`);
-}
-
-export interface OtpFormState {
-  error: string | null;
-  message: string | null;
-}
-
-export async function requestPhoneCode(): Promise<OtpFormState> {
-  const res = await apiFetch("/auth/verify-phone/request/", { method: "POST" });
-  const data = await res.json().catch(() => null);
-  const detail = (data as { detail?: string } | null)?.detail ?? null;
-  return res.ok
-    ? { error: null, message: detail ?? "Code sent." }
-    : { error: detail ?? "Could not send the code.", message: null };
-}
-
-export async function confirmPhoneCode(
-  _prev: OtpFormState,
-  formData: FormData
-): Promise<OtpFormState> {
-  const res = await apiFetch("/auth/verify-phone/confirm/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code: formData.get("code") }),
   });
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     return {
-      error: (data as { detail?: string } | null)?.detail ?? "Verification failed.",
-      message: null,
+      error:
+        res.status === 429
+          ? "Too many signups from this connection. Try again later."
+          : firstError(data),
     };
   }
+  await setAuthCookies(data.access, data.refresh);
+  redirect(safeNext(formData.get("next")));
+}
+
+export async function completeOnboarding(
+  _prev: AuthFormState,
+  formData: FormData
+): Promise<AuthFormState> {
+  const school = formData.get("school_slug");
+  const res = await apiFetch("/auth/me/", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      phone: formData.get("phone"),
+      school_slug: school || null,
+    }),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) return { error: firstError(data) };
   redirect(safeNext(formData.get("next")));
 }
 

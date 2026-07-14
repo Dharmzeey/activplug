@@ -17,17 +17,17 @@ export default async function SellPage() {
       <p className="mt-2 mb-8 text-sm text-muted">
         Post in under a minute. Students near you will see it first.
       </p>
-      {!me.is_phone_verified && (
+      {!me.phone && (
         <div className="mb-8 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
           <span className="text-muted">
-            Your WhatsApp number isn&apos;t verified yet — buyers trust verified
-            sellers.{" "}
+            Add your WhatsApp number so buyers can reach you — it&apos;s required
+            before you can post.{" "}
           </span>
           <Link
-            href="/verify?next=/sell"
+            href="/onboarding?next=/sell"
             className="font-medium text-accent hover:text-accent-hover"
           >
-            Verify now
+            Add it now
           </Link>
         </div>
       )}
