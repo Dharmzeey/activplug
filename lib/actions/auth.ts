@@ -65,12 +65,47 @@ export async function register(
       password: formData.get("password"),
       first_name: formData.get("first_name"),
       last_name: formData.get("last_name"),
+      phone: formData.get("phone"),
       school: school || null,
     }),
   });
   const data = await res.json().catch(() => null);
   if (!res.ok) return { error: firstError(data) };
   await setAuthCookies(data.access, data.refresh);
+  // A code was just sent to their WhatsApp — verify before continuing on.
+  redirect(`/verify?next=${encodeURIComponent(safeNext(formData.get("next")))}`);
+}
+
+export interface OtpFormState {
+  error: string | null;
+  message: string | null;
+}
+
+export async function requestPhoneCode(): Promise<OtpFormState> {
+  const res = await apiFetch("/auth/verify-phone/request/", { method: "POST" });
+  const data = await res.json().catch(() => null);
+  const detail = (data as { detail?: string } | null)?.detail ?? null;
+  return res.ok
+    ? { error: null, message: detail ?? "Code sent." }
+    : { error: detail ?? "Could not send the code.", message: null };
+}
+
+export async function confirmPhoneCode(
+  _prev: OtpFormState,
+  formData: FormData
+): Promise<OtpFormState> {
+  const res = await apiFetch("/auth/verify-phone/confirm/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: formData.get("code") }),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    return {
+      error: (data as { detail?: string } | null)?.detail ?? "Verification failed.",
+      message: null,
+    };
+  }
   redirect(safeNext(formData.get("next")));
 }
 

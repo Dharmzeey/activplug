@@ -41,6 +41,23 @@ export function AuthForm({
         </div>
       )}
 
+      {mode === "register" && (
+        <label className="block space-y-1.5 text-sm">
+          <span className="text-muted">WhatsApp number</span>
+          <input
+            type="tel"
+            name="phone"
+            required
+            autoComplete="tel"
+            placeholder="0803 123 4567"
+            className={input}
+          />
+          <span className="block text-xs text-muted">
+            We&apos;ll send a verification code to this number on WhatsApp.
+          </span>
+        </label>
+      )}
+
       <label className="block space-y-1.5 text-sm">
         <span className="text-muted">School email</span>
         <input

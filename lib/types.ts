@@ -121,6 +121,7 @@ export interface User {
   latitude: string | null;
   longitude: string | null;
   is_email_verified: boolean;
+  is_phone_verified: boolean;
   date_joined: string;
 }
 
