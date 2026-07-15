@@ -86,6 +86,16 @@ function jsonLd(listing: ListingDetail) {
   };
 }
 
+/** wa.me deep link with a prefilled message. The listing URL at the end
+ * unfurls in WhatsApp into a rich card (OG title, price line, photo). */
+function whatsappHref(listing: ListingDetail): string {
+  const number = (listing.seller_whatsapp ?? "").replace(/[^\d]/g, "");
+  const message =
+    `Hi ${listing.seller.first_name}! I'm interested in "${listing.title}" ` +
+    `(${formatPrice(listing.price)}) on Campscrow.\n${SITE_URL}/listings/${listing.slug}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
 export default async function ListingPage({
   params,
 }: {
@@ -151,7 +161,17 @@ export default async function ListingPage({
             </div>
           </dl>
 
-          <div className="mt-6 flex gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
+            {listing.seller_whatsapp && listing.status === "active" && (
+              <a
+                href={whatsappHref(listing)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-11 rounded-full bg-accent px-6 text-sm font-medium leading-[2.75rem] text-background transition-colors hover:bg-accent-hover"
+              >
+                Chat seller on WhatsApp
+              </a>
+            )}
             <FavoriteButton
               slug={listing.slug}
               isFavorited={listing.is_favorited}

@@ -102,6 +102,7 @@ export interface ListingDetail
   description: string;
   category: Category;
   seller: Seller;
+  seller_whatsapp: string | null;
   store: StoreBadge | null;
   latitude: string | null;
   longitude: string | null;
