@@ -94,8 +94,10 @@ export default async function StorePage({
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="-mt-10 flex items-end gap-4">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-4 border-background bg-surface sm:h-24 sm:w-24">
+        <div className="flex gap-4">
+          {/* Only the logo overlaps the banner; the name stays below it so it
+              never blends into the banner image. */}
+          <div className="relative -mt-10 h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-4 border-background bg-surface sm:-mt-12 sm:h-24 sm:w-24">
             {store.logo ? (
               <Image src={store.logo} alt={`${store.name} logo`} fill sizes="96px" className="object-cover" />
             ) : (
@@ -104,8 +106,8 @@ export default async function StorePage({
               </div>
             )}
           </div>
-          <div className="pb-1">
-            <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <div className="pt-3">
+            <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
               {store.name}
               {store.is_verified && (
                 <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
