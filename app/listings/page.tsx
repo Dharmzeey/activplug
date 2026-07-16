@@ -32,7 +32,7 @@ export async function generateMetadata({
       : "Browse listings";
   return {
     title,
-    description: `Find ${params.search ?? "second-hand items"} from students near you on Campscrow, the campus marketplace.`,
+    description: `Find ${params.search ?? "second-hand items"} from students near you on ActivPlug, the campus marketplace.`,
     alternates: { canonical: "/listings" },
   };
 }

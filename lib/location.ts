@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 
-const LOCATION_COOKIE = "cs_loc";
+const LOCATION_COOKIE = "ap_loc";
 
 /** Browser-shared coordinates for anonymous proximity ranking, if granted. */
 export async function getLocationFromCookie(): Promise<{ lat: string; lng: string } | null> {

@@ -30,7 +30,7 @@ export async function generateMetadata({
   const store = await fetchStore(slug);
   const description =
     store.tagline ||
-    `${store.name} on Campscrow — ${store.active_listings} items for sale${
+    `${store.name} on ActivPlug — ${store.active_listings} items for sale${
       store.school ? ` near ${store.school}` : ""
     }.`;
   return {
@@ -163,7 +163,7 @@ export default async function StorePage({
             />
           </div>
           <p className="mt-10 text-sm text-muted">
-            Every Campscrow store belongs to a student seller.{" "}
+            Every ActivPlug store belongs to a student seller.{" "}
             <Link href="/listings" className="text-accent hover:text-accent-hover">
               Browse everything
             </Link>

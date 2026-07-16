@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-export const LOCATION_COOKIE = "cs_loc";
+export const LOCATION_COOKIE = "ap_loc";
 
 /**
  * One-line banner that asks for the browser's location so search results can
@@ -17,7 +17,7 @@ export function LocationPrompt() {
 
   useEffect(() => {
     const hasLocation = document.cookie.includes(`${LOCATION_COOKIE}=`);
-    const dismissed = localStorage.getItem("cs_loc_dismissed") === "1";
+    const dismissed = localStorage.getItem("ap_loc_dismissed") === "1";
     if (!hasLocation && !dismissed && "geolocation" in navigator) {
       setVisible(true);
     }
@@ -38,7 +38,7 @@ export function LocationPrompt() {
   };
 
   const dismiss = () => {
-    localStorage.setItem("cs_loc_dismissed", "1");
+    localStorage.setItem("ap_loc_dismissed", "1");
     setVisible(false);
   };
 

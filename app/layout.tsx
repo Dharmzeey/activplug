@@ -20,13 +20,13 @@ const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Campscrow — buy and sell on campus",
-    template: "%s · Campscrow",
+    default: "ActivPlug — buy and sell on campus",
+    template: "%s · ActivPlug",
   },
   description:
     "The campus marketplace. Buy and sell textbooks, electronics, furniture and more from students near you.",
   openGraph: {
-    siteName: "Campscrow",
+    siteName: "ActivPlug",
     type: "website",
   },
 };

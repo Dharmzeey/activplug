@@ -17,7 +17,7 @@ export default async function LoginPage({
   const { next } = await searchParams;
   return (
     <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">Welcome to Campscrow</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Welcome to ActivPlug</h1>
       <p className="mt-2 mb-8 text-sm text-muted">
         Sign in to buy, sell and save listings.
       </p>
@@ -33,7 +33,7 @@ export default async function LoginPage({
       <LoginForm next={next} />
 
       <p className="mt-6 text-center text-sm text-muted">
-        New to Campscrow?{" "}
+        New to ActivPlug?{" "}
         <Link
           href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
           className="text-accent hover:text-accent-hover"

@@ -18,7 +18,7 @@ export default async function RegisterPage({
   const [{ next }, schools] = await Promise.all([searchParams, getSchools()]);
   return (
     <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">Join Campscrow</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Join ActivPlug</h1>
       <p className="mt-2 mb-8 text-sm text-muted">
         Pick your campus so buyers nearby can find you.
       </p>

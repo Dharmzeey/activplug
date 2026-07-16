@@ -46,7 +46,7 @@ export default async function HomePage() {
         <LocationPrompt />
         <div className="mb-5 mt-8 flex items-baseline justify-between">
           <h2 className="text-xl font-semibold tracking-tight">
-            {location ? "Near you" : "Fresh on Campscrow"}
+            {location ? "Near you" : "Fresh on ActivPlug"}
           </h2>
           <Link href="/listings" className="text-sm text-accent hover:text-accent-hover">
             See everything

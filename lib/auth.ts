@@ -1,8 +1,8 @@
 import "server-only";
 import { cookies } from "next/headers";
 
-export const ACCESS_COOKIE = "cs_access";
-export const REFRESH_COOKIE = "cs_refresh";
+export const ACCESS_COOKIE = "ap_access";
+export const REFRESH_COOKIE = "ap_refresh";
 
 const COOKIE_BASE = {
   httpOnly: true,

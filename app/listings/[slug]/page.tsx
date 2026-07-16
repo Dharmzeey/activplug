@@ -92,7 +92,7 @@ function whatsappHref(listing: ListingDetail): string {
   const number = (listing.seller_whatsapp ?? "").replace(/[^\d]/g, "");
   const message =
     `Hi ${listing.seller.first_name}! I'm interested in "${listing.title}" ` +
-    `(${formatPrice(listing.price)}) on Campscrow.\n${SITE_URL}/listings/${listing.slug}`;
+    `(${formatPrice(listing.price)}) on ActivPlug.\n${SITE_URL}/listings/${listing.slug}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
