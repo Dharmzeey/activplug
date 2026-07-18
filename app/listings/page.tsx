@@ -68,7 +68,7 @@ export default async function ListingsPage({
     "h-10 rounded-lg border border-line bg-surface px-3 text-sm focus:border-accent focus:outline-none";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="max-w-2xl">
         <SearchBar defaultValue={params.search} />
       </div>

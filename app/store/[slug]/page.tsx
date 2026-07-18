@@ -93,7 +93,7 @@ export default async function StorePage({
         )}
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex gap-4">
           {/* Only the logo overlaps the banner; the name stays below it so it
               never blends into the banner image. */}

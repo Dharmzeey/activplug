@@ -39,9 +39,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen flex-col">
+        {/* Apply the saved theme before first paint so dark users see no flash.
+            Light is the default; only an explicit "dark" choice changes it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('ap_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -11,18 +11,22 @@
   --accent-soft: #f0fdf4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #131211;
-    --surface: #1c1a19;
-    --foreground: #f5f5f4;
-    --muted: #a8a29e;
-    --line: #2c2a28;
-    --accent: #4ade80;
-    --accent-hover: #86efac;
-    --accent-soft: #14532d;
-  }
+/* Light is the default everywhere — product photos read best on white.
+   Dark is opt-in via the footer toggle, which stamps data-theme on <html>. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #131211;
+  --surface: #1c1a19;
+  --foreground: #f5f5f4;
+  --muted: #a8a29e;
+  --line: #2c2a28;
+  --accent: #4ade80;
+  --accent-hover: #86efac;
+  --accent-soft: #14532d;
 }
+
+/* Make Tailwind's dark: variant follow the toggle, not the OS preference. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
